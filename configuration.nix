@@ -211,7 +211,6 @@
       gnome-online-accounts-gtk
       gnome-calendar
       resources
-      stoat-desktop
       texliveFullWithDocs
       imagemagick
       kile
