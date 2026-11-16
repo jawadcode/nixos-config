@@ -222,13 +222,12 @@
         epkgs.treesit-grammars.with-all-grammars
         epkgs.vterm
       ]))
-      # gram
       (
         let
           ge = gram-extensions;
           mkExt = path: wasip2Pkgs.callPackage path { inherit (ge) buildGramRustExtension; };
           extensions = [ ge.csharp ge.svelte ge.typst ge.vue ] ++
-            builtins.map mkExt [ ./gram-extensions/haskell.nix ./gram-extensions/ocaml.nix ];
+            map mkExt [ ./gram-extensions/haskell.nix ./gram-extensions/ocaml.nix ];
         in
         ge.wrapGramWithExtensions nixpkgs-unstable.gram extensions
       )
@@ -260,12 +259,17 @@
       winetricks
     ];
     variables = {
+      QT_QPA_PLATFORM = "wayland";
+      SDL_VIDEO_DRIVER = "wayland"; # SDL 3
+      SDL_VIDEODRIVER = "wayland"; # SDL 2
       MOZ_ENABLE_WAYLAND = 1;
       MOZ_USE_XINPUT2 = 1;
       NIXOS_OZONE_WL = 1;
       EDITOR = "hx";
     };
   };
+
+  programs.nix-ld.enable = true;
 
   programs.fish = {
     enable = true;
