@@ -75,6 +75,13 @@
     };
   };
 
+  services.logind.settings.Login = {
+    HandleLidSwitch = "ignore";
+    HandleLidSwitchDocked = "ignore";
+    IdleAction = "suspend";
+    IdleActionSec = "15min";
+  };
+
   systemd.user.services.kanshi = {
     description = "Kanshi daemon";
     environment = {
