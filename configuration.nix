@@ -238,7 +238,7 @@
           extensions = [ ge.csharp ge.svelte ge.typst ge.vue ] ++
             map mkExt [ ./gram-extensions/haskell.nix ./gram-extensions/ocaml.nix ];
         in
-        ge.wrapGramWithExtensions nixpkgs-unstable.gram extensions
+        ge.wrapGramWithExtensions pkgs.gram extensions
       )
     ];
   };
