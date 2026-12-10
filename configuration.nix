@@ -328,8 +328,7 @@
 
   services.mullvad-vpn = {
     enable = true;
-    # enableEarlyBootBlocking = true;
-    package = pkgs.mullvad-vpn;
+    gui.enable = true;
   };
 
   services.printing.enable = true;
