@@ -1,4 +1,4 @@
-{ lib, pkgs, nixpkgs-unstable, wasip2Pkgs, gram-extensions, ... }: {
+{ lib, pkgs, wasip2Pkgs, gram-extensions, ... }: {
   imports = [ ./hardware-configuration.nix ];
 
   boot = {
@@ -203,7 +203,7 @@
       saber
       hieroglyphic
       devtoolbox
-      nixpkgs-unstable.proton-vpn
+      proton-vpn
       qbittorrent
       graphviz
       nmgui
