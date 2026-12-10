@@ -108,7 +108,8 @@
     nssmdns4 = true;
   };
 
-  services.blueman.enable = true;
+  # services.blueman.enable = true;
+
 
   time.timeZone = "Europe/London";
   services.timesyncd.enable = true;
@@ -202,7 +203,7 @@
       saber
       hieroglyphic
       devtoolbox
-      proton-vpn
+      nixpkgs-unstable.proton-vpn
       qbittorrent
       graphviz
       nmgui
@@ -224,6 +225,7 @@
       sqlite
       (hunspell.withDicts (dicts: [ dicts.en_GB-ise ]))
       go-grip
+      bluetui
 
       ((emacsPackagesFor emacs-unstable-pgtk).emacsWithPackages (epkgs: [
         epkgs.treesit-grammars.with-all-grammars
