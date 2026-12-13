@@ -158,9 +158,6 @@
 
       nixd
       nixpkgs-fmt
-      # alejandra
-      basedpyright
-      black
       bash-language-server
       vscode-json-languageserver
       shellcheck
@@ -181,9 +178,8 @@
       loupe
       gthumb # Good for precise cropping
       vlc
-      gelly
+      nocturne
       gnome-calculator
-      rhythmbox
       discord
       spotify
       obsidian
@@ -193,7 +189,7 @@
       kdePackages.kdenlive
       (prismlauncher.override {
         jdks = [
-          temurin-jre-bin-21
+          temurin-jre-bin
           temurin-jre-bin-25
         ];
       })
@@ -215,17 +211,15 @@
       sioyek
       gparted-full
       gnome-maps
-      gnome-system-monitor
       gnome-online-accounts-gtk
       gnome-calendar
       resources
-      texliveFullWithDocs
+      # texliveFullWithDocs
       imagemagick
       kile
-      sqlite
       (hunspell.withDicts (dicts: [ dicts.en_GB-ise ]))
       go-grip
-      bluetui
+      overskride
 
       ((emacsPackagesFor emacs-unstable-pgtk).emacsWithPackages (epkgs: [
         epkgs.treesit-grammars.with-all-grammars
@@ -285,9 +279,6 @@
     shellAbbrs = {
       tree = "lsd --tree";
       clean-crap = "nix-store --optimise && nix-collect-garbage -d && sudo nix-store --optimise && sudo nix-collect-garbage -d && sudo nixos-rebuild switch --flake ~/nixos-config";
-    };
-    shellAliases = {
-      grip = lib.meta.getExe pkgs.go-grip;
     };
     interactiveShellInit = ''
       function fish_hybrid_key_bindings --description \
