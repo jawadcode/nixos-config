@@ -219,7 +219,8 @@
       kile
       (hunspell.withDicts (dicts: [ dicts.en_GB-ise ]))
       go-grip
-      overskride
+      bluetui
+      overskride # This one is misbehaving :(
 
       ((emacsPackagesFor emacs-unstable-pgtk).emacsWithPackages (epkgs: [
         epkgs.treesit-grammars.with-all-grammars
